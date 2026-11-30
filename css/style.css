@@ -1,43 +1,51 @@
 /* =========================================================
    강한수 프로필 홈페이지 — 디자인
-   분위기: 깔끔한 화이트 + 초록/연두 포인트
+   분위기: 하얀 베이스 + 파스텔 연두 포인트
    ※ JS가 쓰는 id·class 이름은 그대로 유지했습니다.
    ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap");
 
 /* ---------- 색상 변수 (라이트 / 다크) ---------- */
 :root {
-  --bg: #f5f9f1;
-  --bg-2: #e9f3e0;
+  --bg: #fafcf8;
+  --bg-2: #f0f7e8;
   --card: #ffffff;
-  --text: #1c2a18;
-  --sub: #5b6b55;
-  --point: #3d9a1f;
-  --point-2: #8cc63f;
-  --navy: #1f4a12;
-  --line: #dfe9d6;
+  --text: #26331f;
+  --sub: #6b7a64;
+  --point: #5f9a43;          /* 글자·테두리용 (흰 배경에서 잘 읽히는 세이지 초록) */
+  --point-2: #cdeaae;        /* 파스텔 연두 */
+  --navy: #e6f4d7;           /* 표 머리·배너 등 연한 면 */
+  --line: #e6eedf;
   --ok: #15924a;
   --error: #d93025;
-  --shadow: 0 4px 18px rgba(31, 74, 18, .07);
-  --shadow-lg: 0 14px 34px rgba(31, 74, 18, .14);
+  --shadow: 0 4px 18px rgba(60, 90, 40, .06);
+  --shadow-lg: 0 14px 34px rgba(60, 90, 40, .11);
   --radius: 16px;
-  --grad: linear-gradient(135deg, #2f8a1a, #74bf2e);  /* 흰 글씨가 잘 보이는 초록→연두 */
+  --grad: linear-gradient(135deg, #d9f0c0, #c2e5a0);  /* 파스텔 연두 그라디언트 */
+  --on-grad: #2f4a1f;        /* 파스텔 위 글자색 */
 }
 body.dark {
-  --bg: #0f150c;
-  --bg-2: #182214;
-  --card: #1a2516;
+  --grad: linear-gradient(135deg, #b8dc9c, #a3cf84);
+  --on-grad: #1f2d18;
+  --bg: #141a12;
+  --bg-2: #1c2419;
+  --card: #1e271b;
   --text: #e8f0e2;
   --sub: #9fb096;
-  --point: #93d65a;
-  --point-2: #c2ec7a;
-  --navy: #0b1308;
-  --line: #2b3a24;
+  --point: #b2d99a;
+  --point-2: #6f8f5c;
+  --navy: #26331f;
+  --line: #2e3a29;
   --ok: #4ade80;
   --error: #f87171;
   --shadow: 0 4px 18px rgba(0, 0, 0, .35);
   --shadow-lg: 0 14px 34px rgba(0, 0, 0, .5);
 }
+
+body.dark .hero { background: linear-gradient(135deg, #222e1d, #2b3a24 55%, #3a4f2f); border-color: var(--line); color: var(--text); }
+body.dark .hero .greeting { background: rgba(255, 255, 255, .08); }
+body.dark .hero-photo { border-color: #2e3a29; }
+body.dark .hero::after { background: rgba(255, 255, 255, .04); box-shadow: -120px 200px 0 -40px rgba(255, 255, 255, .03); }
 
 /* ---------- 기본 ---------- */
 * { box-sizing: border-box; }
@@ -61,7 +69,7 @@ body > main { flex: 1; width: 100%; }
 a { color: var(--point); }
 img { max-width: 100%; }
 h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
-::selection { background: var(--point); color: #fff; }
+::selection { background: var(--point-2); color: var(--on-grad); }
 
 /* ---------- 헤더 / 메뉴 ---------- */
 .site-header {
@@ -75,7 +83,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 }
 .logo {
   font-weight: 900; font-size: 1.25rem; text-decoration: none; white-space: nowrap;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--point);
 }
 .logo::before { content: "◆ "; font-size: .8em; }
 .main-nav { flex: 1; }
@@ -86,7 +94,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
   transition: background .2s, color .2s;
 }
 .main-nav a:hover { background: var(--bg-2); color: var(--text); }
-.main-nav a.active { background: var(--grad); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--point) 35%, transparent); }
+.main-nav a.active { background: var(--grad); color: var(--on-grad); font-weight: 700; box-shadow: 0 3px 10px color-mix(in srgb, var(--point) 18%, transparent); }
 .main-nav a.ext-link { color: var(--point); font-weight: 700; }
 .menu-toggle, .theme-toggle {
   width: 40px; height: 40px; flex-shrink: 0;
@@ -116,12 +124,12 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .hint { color: var(--sub); font-size: .95rem; margin: 6px 0 24px; }
 .btn {
   display: inline-block; padding: 10px 22px; border: none; border-radius: 999px;
-  background: var(--grad); color: #fff; cursor: pointer; text-decoration: none;
+  background: var(--grad); color: var(--on-grad); cursor: pointer; text-decoration: none;
   font: inherit; font-weight: 700; font-size: .98rem;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--point) 30%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--point) 18%, transparent);
   transition: transform .15s, box-shadow .2s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--point) 40%, transparent); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--point) 25%, transparent); }
 .btn:active { transform: translateY(0); }
 .btn-gray { background: var(--bg-2); color: var(--text); box-shadow: none; }
 .btn-gray:hover { box-shadow: none; background: var(--line); }
@@ -140,7 +148,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .top-btn {                                                            /* JS: .show */
   position: fixed; right: 22px; bottom: 22px; z-index: 40;
   width: 48px; height: 48px; border-radius: 50%; border: none;
-  background: var(--grad); color: #fff; cursor: pointer; font-size: 1rem;
+  background: var(--grad); color: var(--on-grad); cursor: pointer; font-size: 1rem;
   box-shadow: var(--shadow-lg);
   opacity: 0; transform: translateY(16px); pointer-events: none;
   transition: opacity .3s, transform .3s;
@@ -150,17 +158,17 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 /* ---------- 자기소개 ---------- */
 .hero {
   display: flex; align-items: center; gap: 40px; margin-bottom: 28px;
-  padding: 36px 40px; border-radius: 24px; color: #fff; position: relative; overflow: hidden;
-  background: linear-gradient(135deg, var(--navy), #3d8f1c 60%, #8cc63f);
+  padding: 36px 40px; border-radius: 24px; color: var(--on-grad); position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #f3faea, #e1f2cf 55%, #cbe9ac); border: 1px solid #dcecc9;
   box-shadow: var(--shadow-lg);
 }
 .hero::after {
   content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
-  background: rgba(255, 255, 255, .08); box-shadow: -120px 200px 0 -40px rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .45); box-shadow: -120px 200px 0 -40px rgba(255, 255, 255, .35);
 }
 .hero-photo {
   width: 180px; height: 180px; object-fit: cover; border-radius: 50%; flex-shrink: 0;
-  border: 5px solid rgba(255, 255, 255, .9); box-shadow: 0 0 0 8px rgba(255, 255, 255, .15), 0 10px 30px rgba(0, 0, 0, .25);
+  border: 5px solid #fff; box-shadow: 0 0 0 8px rgba(255, 255, 255, .55), 0 10px 26px rgba(60, 90, 40, .18);
   transition: transform .4s; position: relative; z-index: 1;
 }
 .hero-photo:hover { transform: scale(1.04) rotate(-3deg); }
@@ -168,7 +176,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .hero > div { position: relative; z-index: 1; }
 .greeting {
   display: inline-block; margin: 0; padding: 4px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, .16); font-weight: 500; font-size: .95rem;
+  background: rgba(255, 255, 255, .7); font-weight: 500; font-size: .95rem;
 }
 .hero h1 { margin: 10px 0 4px; font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 900; }
 .typing { min-height: 1.7em; margin: 0; font-size: 1.1rem; opacity: .95; }
@@ -265,7 +273,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
   background: var(--bg-2); color: var(--point); transition: transform .25s, background .25s, color .25s;
 }
 .acc-item.open .acc-title { color: var(--point); }
-.acc-item.open .acc-title::after { content: "＋"; transform: rotate(45deg); background: var(--point); color: #fff; }
+.acc-item.open .acc-title::after { content: "＋"; transform: rotate(45deg); background: var(--grad); color: var(--on-grad); }
 .acc-body { display: none; padding: 0 22px 18px; color: var(--sub); }
 .acc-item.open .acc-body { display: block; animation: fadeIn .3s; }                  /* JS */
 .acc-body ul { padding-left: 18px; margin: 0; }
@@ -323,7 +331,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 }
 .timetable tr > :last-child { border-right: none; }
 .timetable tbody tr:last-child > * { border-bottom: none; }
-.timetable thead th { background: var(--navy); color: #fff; font-weight: 700; height: 46px; }
+.timetable thead th { background: var(--navy); color: var(--text); font-weight: 700; height: 46px; }
 .timetable .period { width: 72px; background: var(--bg-2); color: var(--sub); font-weight: 700; }
 .timetable .period small { font-weight: 400; font-size: .75rem; }
 .class-cell {
@@ -334,7 +342,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .class-cell strong { font-size: .92rem; }
 .class-cell small { color: #3d4759; }
 .class-cell.hover { filter: brightness(.93) saturate(1.2); transform: scale(1.03); outline: 2px solid var(--point); outline-offset: -3px; }   /* JS */
-.timetable thead .today { background: var(--grad); }                                 /* JS: 오늘 요일 */
+.timetable thead .today { background: var(--grad); color: var(--on-grad); }                                 /* JS: 오늘 요일 */
 .timetable thead .today::after { content: " · 오늘"; font-size: .75rem; font-weight: 400; }
 .timetable td.today:not(.class-cell) { background: color-mix(in srgb, var(--point) 7%, transparent); }
 .timetable td.class-cell.today { box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--point); }
@@ -351,7 +359,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 }
 .comment-form legend {
   font-weight: 700; padding: 4px 14px; border-radius: 999px;
-  background: var(--grad); color: #fff; font-size: .95rem;
+  background: var(--grad); color: var(--on-grad); font-size: .95rem;
 }
 .comment-form label, .comment-form .label { display: block; margin: 16px 0 6px; font-weight: 500; transition: color .2s; }
 .comment-form label.focused { color: var(--point); font-weight: 700; }              /* JS: focus */
@@ -409,7 +417,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .comment-text { margin: 10px 0; white-space: pre-wrap; word-break: break-all; }
 .best-page { margin: 4px 0; font-size: .9rem; color: #3d4759; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: .78rem; color: #2a6e12; background: rgba(61, 154, 31, .12); padding: 2px 10px; border-radius: 999px; }
+.tag { font-size: .78rem; color: #3f6b2a; background: rgba(95, 154, 67, .14); padding: 2px 10px; border-radius: 999px; }
 .comment-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
 .comment-actions button {
   border: 1px solid rgba(0, 0, 0, .12); background: rgba(255, 255, 255, .7); color: #1c2a18;
