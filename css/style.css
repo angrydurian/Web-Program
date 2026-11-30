@@ -1,38 +1,38 @@
 /* =========================================================
    강한수 프로필 홈페이지 — 디자인
-   분위기: 깔끔한 화이트 + 한성 네이비/블루 포인트
+   분위기: 깔끔한 화이트 + 초록/연두 포인트
    ※ JS가 쓰는 id·class 이름은 그대로 유지했습니다.
    ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap");
 
 /* ---------- 색상 변수 (라이트 / 다크) ---------- */
 :root {
-  --bg: #f4f6fb;
-  --bg-2: #e9eef8;
+  --bg: #f5f9f1;
+  --bg-2: #e9f3e0;
   --card: #ffffff;
-  --text: #1a2233;
-  --sub: #5d6b82;
-  --point: #2456d6;
-  --point-2: #0ea5e9;
-  --navy: #13285c;
-  --line: #e1e6f0;
+  --text: #1c2a18;
+  --sub: #5b6b55;
+  --point: #3d9a1f;
+  --point-2: #8cc63f;
+  --navy: #1f4a12;
+  --line: #dfe9d6;
   --ok: #15924a;
   --error: #d93025;
-  --shadow: 0 4px 18px rgba(19, 40, 92, .07);
-  --shadow-lg: 0 14px 34px rgba(19, 40, 92, .14);
+  --shadow: 0 4px 18px rgba(31, 74, 18, .07);
+  --shadow-lg: 0 14px 34px rgba(31, 74, 18, .14);
   --radius: 16px;
-  --grad: linear-gradient(135deg, var(--point), var(--point-2));
+  --grad: linear-gradient(135deg, #2f8a1a, #74bf2e);  /* 흰 글씨가 잘 보이는 초록→연두 */
 }
 body.dark {
-  --bg: #0e1320;
-  --bg-2: #161d2e;
-  --card: #182033;
-  --text: #e6ebf5;
-  --sub: #98a4bb;
-  --point: #6f97ff;
-  --point-2: #38bdf8;
-  --navy: #0a0f1c;
-  --line: #27314a;
+  --bg: #0f150c;
+  --bg-2: #182214;
+  --card: #1a2516;
+  --text: #e8f0e2;
+  --sub: #9fb096;
+  --point: #93d65a;
+  --point-2: #c2ec7a;
+  --navy: #0b1308;
+  --line: #2b3a24;
   --ok: #4ade80;
   --error: #f87171;
   --shadow: 0 4px 18px rgba(0, 0, 0, .35);
@@ -151,7 +151,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .hero {
   display: flex; align-items: center; gap: 40px; margin-bottom: 28px;
   padding: 36px 40px; border-radius: 24px; color: #fff; position: relative; overflow: hidden;
-  background: linear-gradient(135deg, var(--navy), #2456d6 60%, #0ea5e9);
+  background: linear-gradient(135deg, var(--navy), #3d8f1c 60%, #8cc63f);
   box-shadow: var(--shadow-lg);
 }
 .hero::after {
@@ -194,7 +194,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .photo-item img { display: block; width: 100%; height: 240px; object-fit: cover; transition: transform .5s; }
 .photo-item figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 14px;
-  background: linear-gradient(transparent, rgba(10, 18, 40, .85)); color: #fff; font-weight: 500;
+  background: linear-gradient(transparent, rgba(12, 28, 8, .85)); color: #fff; font-weight: 500;
   opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s;
 }
 .photo-item.hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }   /* JS: mouseover */
@@ -202,7 +202,7 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .photo-item.hover figcaption { opacity: 1; transform: none; }
 .modal {
   position: fixed; inset: 0; z-index: 100; padding: 20px;
-  background: rgba(6, 10, 22, .88); backdrop-filter: blur(6px);
+  background: rgba(8, 16, 6, .88); backdrop-filter: blur(6px);
   display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
   animation: fadeIn .25s;
 }
@@ -327,14 +327,14 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .timetable .period { width: 72px; background: var(--bg-2); color: var(--sub); font-weight: 700; }
 .timetable .period small { font-weight: 400; font-size: .75rem; }
 .class-cell {
-  color: #1a2233; cursor: default; border-radius: 10px;                               /* 배경색은 JS 인라인 */
+  color: #1c2a18; cursor: default; border-radius: 10px;                               /* 배경색은 JS 인라인 */
   box-shadow: inset 0 0 0 3px var(--card);
   transition: filter .2s, transform .2s;
 }
 .class-cell strong { font-size: .92rem; }
 .class-cell small { color: #3d4759; }
 .class-cell.hover { filter: brightness(.93) saturate(1.2); transform: scale(1.03); outline: 2px solid var(--point); outline-offset: -3px; }   /* JS */
-.timetable thead .today { background: var(--point); }                                 /* JS: 오늘 요일 */
+.timetable thead .today { background: var(--grad); }                                 /* JS: 오늘 요일 */
 .timetable thead .today::after { content: " · 오늘"; font-size: .75rem; font-weight: 400; }
 .timetable td.today:not(.class-cell) { background: color-mix(in srgb, var(--point) 7%, transparent); }
 .timetable td.class-cell.today { box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 5px var(--point); }
@@ -398,8 +398,8 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 }
 .comment-list { list-style: none; padding: 0; display: grid; gap: 14px; }
 .comment {                                                                             /* JS가 생성, 배경은 인라인 */
-  color: #1a2233; border: 1px solid rgba(0, 0, 0, .06); border-radius: 16px;
-  padding: 16px 20px; box-shadow: 0 6px 16px rgba(19, 40, 92, .10); animation: zoomIn .3s;
+  color: #1c2a18; border: 1px solid rgba(0, 0, 0, .06); border-radius: 16px;
+  padding: 16px 20px; box-shadow: 0 6px 16px rgba(31, 74, 18, .10); animation: zoomIn .3s;
 }
 .comment-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .comment-top strong { font-size: 1.05rem; }
@@ -409,16 +409,16 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -.02em; }
 .comment-text { margin: 10px 0; white-space: pre-wrap; word-break: break-all; }
 .best-page { margin: 4px 0; font-size: .9rem; color: #3d4759; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: .78rem; color: #1d47b8; background: rgba(36, 86, 214, .1); padding: 2px 10px; border-radius: 999px; }
+.tag { font-size: .78rem; color: #2a6e12; background: rgba(61, 154, 31, .12); padding: 2px 10px; border-radius: 999px; }
 .comment-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
 .comment-actions button {
-  border: 1px solid rgba(0, 0, 0, .12); background: rgba(255, 255, 255, .7); color: #1a2233;
+  border: 1px solid rgba(0, 0, 0, .12); background: rgba(255, 255, 255, .7); color: #1c2a18;
   border-radius: 999px; padding: 3px 14px; cursor: pointer; font: inherit; font-size: .88rem;
 }
 .comment-actions button:hover { background: #fff; }
 .comment-actions .delete-btn { color: #c62828; }
 .delete-box { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: flex-end; margin-top: 10px; }
-.delete-box input { padding: 5px 10px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 8px; background: #fff; color: #1a2233; }
+.delete-box input { padding: 5px 10px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 8px; background: #fff; color: #1c2a18; }
 .delete-box button { border: none; background: #d93025; color: #fff; border-radius: 8px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .88rem; }
 .delete-msg { color: #c62828; font-size: .85rem; }
 
