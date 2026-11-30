@@ -3,95 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>관심사 | {name}의 홈페이지</title>
+  <title>관심사 | 강한수</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="interests">
   <header class="site-header">
-    <div class="nav-wrap">
-      <a class="logo" href="index.html"><span data-profile="name">홍길동</span>'s Profile</a>
-      <nav class="nav">
-        <a href="index.html">자기소개</a>
-        <a href="photo.html">사진</a>
-        <a href="interests.html">관심사</a>
-        <a href="major.html">학과소개</a>
-        <a href="career.html">하는 일·경력</a>
-        <a href="timetable.html">시간표</a>
-        <a href="signup.html">회원가입</a>
-        <a href="links.html">학교 링크</a>
-      </nav>
-      <div class="header-btns">
-        <button class="icon-btn theme-toggle" title="다크 모드">🌙</button>
-        <button class="icon-btn menu-toggle" title="메뉴">☰</button>
-      </div>
-    </div>
+    <a class="logo" href="index.html">강한수</a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+    <nav id="main-nav" class="main-nav">
+      <ul>
+        <li><a href="index.html" data-key="index">자기소개</a></li>
+        <li><a href="photo.html" data-key="photo">사진</a></li>
+        <li><a href="interests.html" data-key="interests">관심사</a></li>
+        <li><a href="department.html" data-key="department">학과소개</a></li>
+        <li><a href="career.html" data-key="career">하는 일</a></li>
+        <li><a href="timetable.html" data-key="timetable">시간표</a></li>
+        <li><a href="signup.html" data-key="signup">회원가입·댓글</a></li>
+        <li><a href="https://www.hansung.ac.kr" target="_blank" rel="noopener" class="ext-link">한성대학교 ↗</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환">🌙</button>
   </header>
 
-  <main>
-    <h1 class="page-title">⭐ 관심사</h1>
-    <p class="page-sub">카테고리 버튼으로 필터링하고, 마음에 드는 카드에 하트를 눌러 보세요.</p>
-    <div class="filter-bar">
-      <button class="active" data-filter="all">전체</button>
-      <button data-filter="tech">기술</button>
-      <button data-filter="hobby">취미</button>
-      <button data-filter="life">라이프</button>
-    </div>
-    <div class="grid grid-3">
-      <div class="card interest-card" data-category="tech">
-        <div class="emoji">💻</div>
-        <h3>웹 개발</h3>
-        <p style="color:var(--muted)">HTML, CSS, JavaScript로 직접 화면을 만드는 게 재미있어요. 요즘은 React를 공부 중입니다.</p>
-        <button class="like-btn">❤️ <b>12</b></button>
-      </div>
-      <div class="card interest-card" data-category="tech">
-        <div class="emoji">🤖</div>
-        <h3>인공지능</h3>
-        <p style="color:var(--muted)">AI 도구를 활용해 공부하고, 간단한 챗봇도 만들어 보고 싶어요.</p>
-        <button class="like-btn">❤️ <b>9</b></button>
-      </div>
-      <div class="card interest-card" data-category="hobby">
-        <div class="emoji">📷</div>
-        <h3>사진</h3>
-        <p style="color:var(--muted)">일상과 여행지의 풍경을 사진으로 기록하는 걸 좋아합니다.</p>
-        <button class="like-btn">❤️ <b>15</b></button>
-      </div>
-      <div class="card interest-card" data-category="hobby">
-        <div class="emoji">🎮</div>
-        <h3>게임</h3>
-        <p style="color:var(--muted)">친구들과 함께하는 협동 게임을 즐겨요. 게임 UI 디자인에도 관심이 있어요.</p>
-        <button class="like-btn">❤️ <b>7</b></button>
-      </div>
-      <div class="card interest-card" data-category="life">
-        <div class="emoji">✈️</div>
-        <h3>여행</h3>
-        <p style="color:var(--muted)">새로운 곳에 가서 현지 음식을 먹어 보는 걸 좋아해요.</p>
-        <button class="like-btn">❤️ <b>11</b></button>
-      </div>
-      <div class="card interest-card" data-category="life">
-        <div class="emoji">🏃</div>
-        <h3>운동</h3>
-        <p style="color:var(--muted)">주 3회 러닝과 헬스로 체력을 관리하고 있어요.</p>
-        <button class="like-btn">❤️ <b>6</b></button>
-      </div>
-      <div class="card interest-card" data-category="hobby">
-        <div class="emoji">🎧</div>
-        <h3>음악</h3>
-        <p style="color:var(--muted)">공부할 때는 Lo-fi, 운동할 때는 K-POP을 들어요.</p>
-        <button class="like-btn">❤️ <b>8</b></button>
-      </div>
-      <div class="card interest-card" data-category="life">
-        <div class="emoji">📚</div>
-        <h3>독서</h3>
-        <p style="color:var(--muted)">에세이와 IT 관련 책을 한 달에 한 권 이상 읽으려고 노력해요.</p>
-        <button class="like-btn">❤️ <b>5</b></button>
-      </div>
+  <main class="container">
+    <h1>관심사</h1>
+    <p class="hint">카드를 클릭하면 사진과 자세한 내용이 열리고, ♥ 버튼으로 좋아요를 누를 수 있어요.</p>
+
+    <div class="interest-list">
+      <article class="interest-card">
+        <h3>🎮 게임</h3>
+        <div class="detail">
+          <div class="interest-imgs">
+            <img class="interest-img" data-src="images/interest-game-1.jpg" alt="게임 사진 1">
+            <img class="interest-img" data-src="images/interest-game-2.jpg" alt="게임 사진 2">
+          </div>
+          <p class="interest-img-msg hidden">📷 사진 준비 중</p>
+          <p>게임 자체를 좋아해서 콘솔이나 PC 등 전자기기를 모으는 것 역시 취미입니다!</p>
+        </div>
+        <button class="like-btn" type="button">♥ <span class="like-count">0</span></button>
+      </article>
+      <article class="interest-card">
+        <h3>🥁 드럼</h3>
+        <div class="detail">
+          <div class="interest-imgs">
+            <img class="interest-img" data-src="images/interest-drum-1.jpg" alt="드럼 사진 1">
+            <img class="interest-img" data-src="images/interest-drum-2.jpg" alt="드럼 사진 2">
+            <img class="interest-img" data-src="images/interest-drum-3.jpg" alt="드럼 사진 3">
+          </div>
+          <p class="interest-img-msg hidden">📷 사진 준비 중</p>
+          <p>최근에 드럼에 관심이 생겨서 1년 넘게 배우고 있습니다. 아직 잘 못 쳐요.</p>
+        </div>
+        <button class="like-btn" type="button">♥ <span class="like-count">0</span></button>
+      </article>
+      <article class="interest-card">
+        <h3>🌙 산책</h3>
+        <div class="detail">
+          <div class="interest-imgs">
+            <img class="interest-img" data-src="images/interest-walk-1.jpg" alt="산책 사진 1">
+            <img class="interest-img" data-src="images/interest-walk-2.jpg" alt="산책 사진 2">
+          </div>
+          <p class="interest-img-msg hidden">📷 사진 준비 중</p>
+          <p>요즘은 밤공기나 새벽 공기를 맡으면서 산책하는 걸 즐기고 있습니다.</p>
+        </div>
+        <button class="like-btn" type="button">♥ <span class="like-count">0</span></button>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 <span data-profile="name">홍길동</span> (<span data-profile="studentId">20250000</span>) · <span data-profile="school"></span> <span data-profile="department"></span></p>
-    <p class="clock" id="clock"></p>
+    <p>© 2026 강한수 (2606010) · 오늘은 <span id="today-date"></span></p>
   </footer>
-  <script src="js/main.js"></script>
+
+  <button id="top-btn" class="top-btn" type="button" aria-label="맨 위로">▲</button>
+
+  <script src="js/common.js"></script>
+  <script src="js/interests.js"></script>
 </body>
 </html>

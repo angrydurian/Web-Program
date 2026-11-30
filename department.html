@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학과소개 | 강한수</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="department">
+  <header class="site-header">
+    <a class="logo" href="index.html">강한수</a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="메뉴 열기">☰</button>
+    <nav id="main-nav" class="main-nav">
+      <ul>
+        <li><a href="index.html" data-key="index">자기소개</a></li>
+        <li><a href="photo.html" data-key="photo">사진</a></li>
+        <li><a href="interests.html" data-key="interests">관심사</a></li>
+        <li><a href="department.html" data-key="department">학과소개</a></li>
+        <li><a href="career.html" data-key="career">하는 일</a></li>
+        <li><a href="timetable.html" data-key="timetable">시간표</a></li>
+        <li><a href="signup.html" data-key="signup">회원가입·댓글</a></li>
+        <li><a href="https://www.hansung.ac.kr" target="_blank" rel="noopener" class="ext-link">한성대학교 ↗</a></li>
+      </ul>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환">🌙</button>
+  </header>
+
+  <main class="container">
+    <h1>학과소개</h1>
+    <section class="card">
+      <h2>AI·SW학과</h2>
+      <p>AI·소프트웨어학과는 인공지능(AI)과 소프트웨어(SW) 개발 역량을 겸비한 융합형 실무 인재 양성을 목표로 합니다.</p>
+    </section>
+
+    <p class="hint">제목을 클릭하면 내용이 펼쳐져요.</p>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-title" type="button">학과 소개</button>
+        <div class="acc-body">
+          <ul>
+            <li><strong>AI 이해 및 활용 역량 강화</strong><br>AI 및 빅데이터 분석·처리 기술을 활용하여 다양한 산업 분야의 문제에 대한 해결책을 찾고, 이를 전략적으로 설계할 수 있는 능력 개발</li>
+            <li><strong>소프트웨어 개발 능력 함양</strong><br>고급 소프트웨어 개발 기술을 습득하여 기술적 문제를 해결하고 혁신적 애플리케이션을 개발할 수 있는 능력 함양</li>
+            <li><strong>산업 현장의 다양한 문제를 해결하는 실무 역량 강화</strong><br>산업 현장의 다양한 문제를 AI·소프트웨어 기반 접근 방식으로 창의적이고 혁신적으로 해결하며 전략적 의사 결정을 내리는 능력 개발</li>
+            <li><strong>AI·소프트웨어 기반의 비즈니스 전략 및 모델 설계 능력 함양</strong><br>변화하는 시장 환경에서 경쟁력을 갖추고 AI·소프트웨어 기술을 효율적으로 활용하여 비즈니스 목표를 달성할 수 있는 전략적 사고 개발, 또한 프로젝트 관리, 비즈니스 전략 설계에 대한 깊은 이해를 바탕으로 혁신적인 비즈니스 모델을 설계하고 운영할 수 있는 능력을 갖춘 미래의 리더와 관리자 양성</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-title" type="button">주요 교과목</button>
+        <div class="acc-body"><p>파이썬, C, 웹 프로그래밍 등 개발자 과정과 AI의 이해 등 융합 과목</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-title" type="button">졸업 후 진로</button>
+        <div class="acc-body"><p>현재 제가 생각하는 진로는 실물적인 설계와 프로그래밍을 섞어서 공장 프로세스를 설계하는 일입니다.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-title" type="button">학과를 선택한 이유</button>
+        <div class="acc-body"><p>AI의 비중이 점점 높아져 가고 있는 시대가 되었다고 생각합니다. 그렇기에 사용하기에 앞서 어떤 식으로 작동하는지 궁금한 것이 가장 컸습니다.</p></div>
+      </div>
+    </div>
+
+    <p><a class="btn" href="https://www.hansung.ac.kr" target="_blank" rel="noopener">한성대학교 홈페이지 바로가기 ↗</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 강한수 (2606010) · 오늘은 <span id="today-date"></span></p>
+  </footer>
+
+  <button id="top-btn" class="top-btn" type="button" aria-label="맨 위로">▲</button>
+
+  <script src="js/common.js"></script>
+  <script src="js/department.js"></script>
+</body>
+</html>
