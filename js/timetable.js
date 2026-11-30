@@ -3,15 +3,22 @@
 // day: 0=월 1=화 2=수 3=목 4=금 5=토 / start: 시작 교시 / length: 몇 교시 연속인지
 
 const classes = [
-  { name: "대학생활길라잡이 II (Q)", day: 5, start: 2, length: 1, room: "10:00~11:00", professor: "황영아 교수님", credit: 1, color: "#e3f5d0" },
-  { name: "C프로그래밍 (N)", day: 5, start: 3, length: 1, room: "11:00~12:00", professor: "윤성림 교수님", credit: 3, color: "#d6ecff" },
-  { name: "AI와 SW 기초 (Z)", day: 5, start: 7, length: 1, room: "15:00~16:00", professor: "장혜주 교수님", credit: 3, color: "#ffe9c7" }
+  // 평일 근무 (work: true 는 과목 수·학점 계산에서 빠집니다)
+  { name: "💼 근무", day: 0, start: 1, length: 9, room: "08:00~17:00", professor: "뷰웍스 품질관리팀", credit: 0, color: "#eceee8", work: true },
+  { name: "💼 근무", day: 1, start: 1, length: 9, room: "08:00~17:00", professor: "뷰웍스 품질관리팀", credit: 0, color: "#eceee8", work: true },
+  { name: "💼 근무", day: 2, start: 1, length: 9, room: "08:00~17:00", professor: "뷰웍스 품질관리팀", credit: 0, color: "#eceee8", work: true },
+  { name: "💼 근무", day: 3, start: 1, length: 9, room: "08:00~17:00", professor: "뷰웍스 품질관리팀", credit: 0, color: "#eceee8", work: true },
+  { name: "💼 근무", day: 4, start: 1, length: 9, room: "08:00~17:00", professor: "뷰웍스 품질관리팀", credit: 0, color: "#eceee8", work: true },
+  // 토요일 수업
+  { name: "대학생활길라잡이 II (Q)", day: 5, start: 3, length: 1, room: "10:00~11:00", professor: "황영아 교수님", credit: 1, color: "#e3f5d0" },
+  { name: "C프로그래밍 (N)", day: 5, start: 4, length: 1, room: "11:00~12:00", professor: "윤성림 교수님", credit: 3, color: "#d6ecff" },
+  { name: "AI와 SW 기초 (Z)", day: 5, start: 8, length: 1, room: "15:00~16:00", professor: "장혜주 교수님", credit: 3, color: "#ffe9c7" }
 ];
 
 const DAYS = ["월", "화", "수", "목", "금", "토"];
-const PERIODS = 9; // 1~9교시
+const PERIODS = 10; // 1~10교시 (08:00 ~ 17:00 시작)
 // 교시 시작 시간 (학교 기준에 맞게 수정)
-const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+const TIMES = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
 
 const table = document.getElementById("timetable");
 const info = document.getElementById("class-info");
@@ -55,8 +62,13 @@ drawTable();
 
 // 총 학점 표시
 let total = 0;
-classes.forEach(function (c) { total += c.credit; });
-document.getElementById("total-credits").textContent = "총 " + classes.length + "과목 / " + total + "학점";
+let count = 0;
+classes.forEach(function (c) {
+  if (c.work) return; // 근무는 과목에서 제외
+  total += c.credit;
+  count++;
+});
+document.getElementById("total-credits").textContent = "총 " + count + "과목 / " + total + "학점";
 
 // 오늘 요일 강조 (일요일이면 강조 없음)
 const todayIndex = new Date().getDay() - 1; // 월=0
@@ -71,6 +83,11 @@ table.addEventListener("mouseover", function (e) {
   const cell = e.target.closest(".class-cell");
   if (!cell) return;
   const c = classes[cell.dataset.index];
+  if (c.work) {
+    info.innerHTML = "<strong>" + c.name + "</strong> · " + DAYS[c.day] + "요일 " + c.room + " · " + c.professor;
+    cell.classList.add("hover");
+    return;
+  }
   info.innerHTML = "<strong>" + c.name + "</strong> · " + DAYS[c.day] + "요일 " +
     c.start + "~" + (c.start + c.length - 1) + "교시 · " + c.room + " · " +
     c.professor + " · " + c.credit + "학점";
