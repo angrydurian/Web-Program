@@ -1,16 +1,14 @@
 // ===== 시간표 페이지 =====
 // 아래 classes 배열만 고치면 시간표가 자동으로 그려집니다.
-// day: 0=월 1=화 2=수 3=목 4=금 / start: 시작 교시 / length: 몇 교시 연속인지
+// day: 0=월 1=화 2=수 3=목 4=금 5=토 / start: 시작 교시 / length: 몇 교시 연속인지
 
 const classes = [
-  { name: "[과목명 1]", day: 0, start: 1, length: 2, room: "[강의실]", professor: "[교수님]", credit: 3, color: "#ffd6d6" },
-  { name: "[과목명 2]", day: 1, start: 3, length: 2, room: "[강의실]", professor: "[교수님]", credit: 3, color: "#d6ecff" },
-  { name: "[과목명 3]", day: 2, start: 5, length: 3, room: "[강의실]", professor: "[교수님]", credit: 3, color: "#d9f7d6" },
-  { name: "[과목명 4]", day: 3, start: 2, length: 2, room: "[강의실]", professor: "[교수님]", credit: 3, color: "#fff3c4" },
-  { name: "[과목명 5]", day: 4, start: 6, length: 2, room: "온라인", professor: "[교수님]", credit: 3, color: "#ead6ff" }
+  { name: "대학생활길라잡이 II (Q)", day: 5, start: 2, length: 1, room: "10:00~11:00", professor: "황영아 교수님", credit: 1, color: "#e3f5d0" },
+  { name: "C프로그래밍 (N)", day: 5, start: 3, length: 1, room: "11:00~12:00", professor: "윤성림 교수님", credit: 3, color: "#d6ecff" },
+  { name: "AI와 SW 기초 (Z)", day: 5, start: 7, length: 1, room: "15:00~16:00", professor: "장혜주 교수님", credit: 3, color: "#ffe9c7" }
 ];
 
-const DAYS = ["월", "화", "수", "목", "금"];
+const DAYS = ["월", "화", "수", "목", "금", "토"];
 const PERIODS = 9; // 1~9교시
 // 교시 시작 시간 (학교 기준에 맞게 수정)
 const TIMES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
@@ -60,9 +58,9 @@ let total = 0;
 classes.forEach(function (c) { total += c.credit; });
 document.getElementById("total-credits").textContent = "총 " + classes.length + "과목 / " + total + "학점";
 
-// 오늘 요일 강조 (토·일이면 강조 없음)
+// 오늘 요일 강조 (일요일이면 강조 없음)
 const todayIndex = new Date().getDay() - 1; // 월=0
-if (todayIndex >= 0 && todayIndex <= 4) {
+if (todayIndex >= 0 && todayIndex <= 5) {
   table.querySelectorAll('[data-day="' + todayIndex + '"]').forEach(function (cell) {
     cell.classList.add("today");
   });
